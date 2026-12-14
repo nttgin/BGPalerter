@@ -22,6 +22,10 @@ jobs:
           npm install
           npm run build
 
+      # Debian builds with system Babel 7; leftover Babel 8 presets in node_modules would break it
+      - name: Remove node_modules before Debian build
+        run: rm -rf node_modules
+
       - uses: jtdor/build-deb-action@v1
         env:
           DEB_BUILD_OPTIONS: noautodbgsym
