@@ -79,3 +79,4 @@ Please, let me know so I can add your company name here.
 * ITS Telecomunicações (AS28186)
 * Folkeye
 * Somcable (AS37425)
+* MERLIN (AS16796, AS1048)
