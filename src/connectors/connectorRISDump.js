@@ -96,7 +96,7 @@ export default class ConnectorRISDump extends Connector {
                     const sent = {};
 
                     for (let entry of dump) {
-                        const path = new Path((entry.path || []).map(i => new AS(i)));
+                        const path = new Path((entry.path || []).map(i => new AS(i, Array.isArray(i))));
                         sent[entry.target_prefix] = true;
                         this._message({
                             type: "announcement",
