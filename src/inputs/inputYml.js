@@ -73,8 +73,6 @@ export default class InputYml extends Input {
                     clearTimeout(this._watchPrefixFileTimer);
                 }
                 this._watchPrefixFileTimer = setTimeout(() => {
-                    this.prefixes = [];
-                    this.asns = [];
                     this._loadPrefixes()
                         .then(() => this._change())
                         .catch(error => {
@@ -137,8 +135,7 @@ export default class InputYml extends Input {
                                     .keys(monitoredPrefixesFile.options.monitorASns)
                                     .map(asn => {
                                         if (uniqueAsns[asn]) {
-                                            reject(new Error("Duplicate entry for monitored AS " + asn));
-                                            return;
+                                            throw new Error("Duplicate entry for monitored AS " + asn);
                                         }
                                         uniqueAsns[asn] = true;
                                         const item = Object.assign({
@@ -165,8 +162,7 @@ export default class InputYml extends Input {
                             .filter(i => i !== "options")
                             .map(i => {
                                 if (uniquePrefixes[i]) {
-                                    reject(new Error("Duplicate entry for " + i));
-                                    return;
+                                    throw new Error("Duplicate entry for " + i);
                                 }
                                 uniquePrefixes[i] = true;
                                 monitoredPrefixesFile[i].asn = new AS(monitoredPrefixesFile[i].asn);
