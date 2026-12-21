@@ -110,8 +110,8 @@ describe("Alerting", function () {
     it("hijack reporting", function (done) {
 
         const expectedData = {
-            "15562-4-165.254.255.0/25": {
-                id: "15562-4-165.254.255.0/25",
+            "set-15562-4-165.254.255.0/25": {
+                id: "set-15562-4-165.254.255.0/25",
                 origin: "basic-hijack-detection",
                 affected: 15562,
                 message: "A new prefix 165.254.255.0/25 is announced by AS15562, and AS4. It should be instead 165.254.255.0/24 (description 2) announced by AS15562",
@@ -162,8 +162,8 @@ describe("Alerting", function () {
                     }
                 ]
             },
-            "15563-2a00:5884::/32": {
-                id: "15563-2a00:5884::/32",
+            "set-15563-2a00:5884::/32": {
+                id: "set-15563-2a00:5884::/32",
                 origin: "basic-hijack-detection",
                 affected: "204092-45",
                 message: "The prefix 2a00:5884::/32 (alarig fix test) is announced by AS15563 instead of AS204092, and AS45",

@@ -270,8 +270,103 @@ describe("Single-AS AS_SET handling", function () {
             setTimeout(() => {
                 try {
                     expect(published).to.have.lengthOf(1);
+                    expect(published[0].alert.id).to.equal("set-1234-82.112.100.0/24");
                     expect(published[0].alert.message).to.include("82.112.100.0/24 (expected origin AS65000) is announced by AS1234 instead of AS65000");
                     done();
+                } catch (err) {
+                    done(err);
+                }
+            }, 100);
+        });
+
+        it("MonitorRPKI does not suppress a normal origin alert after a single-AS AS_SET alert", function (done) {
+            const published = [];
+            const rule = {
+                prefix: "82.112.100.0/24",
+                asn: new AS(1234),
+                description: "test prefix",
+                ignore: false,
+                ignoreMorespecifics: false,
+                group: ["default"],
+                includeMonitors: [],
+                excludeMonitors: []
+            };
+            const monitor = new MonitorRPKI("rpki-monitor", "rpki", {thresholdMinPeers: 1}, createEnv(rpki, published), createInput([rule]));
+
+            const singleSetMsg = ConnectorRIS.transform(makeRisMessage("82.112.100.0/24", [64496, 64497, [1234]]))[0];
+            const normalMsg = ConnectorRIS.transform(makeRisMessage("82.112.100.0/24", [64496, 64497, 1234]))[0];
+
+            monitor.monitor(singleSetMsg);
+            rpki._validateQueue();
+
+            setTimeout(() => {
+                try {
+                    expect(published).to.have.lengthOf(1);
+                    expect(published[0].alert.id).to.equal("a82_112_100_0_24-set-1234-false");
+
+                    // Simulate ROA misconfiguration making normal AS1234 invalid
+                    rpki.rpki.empty();
+                    rpki.rpki.setVRPs([{asn: 9999, prefix: "82.112.100.0/24", maxLength: 24}]);
+
+                    monitor.monitor(normalMsg);
+                    rpki._validateQueue();
+
+                    setTimeout(() => {
+                        try {
+                            expect(published).to.have.lengthOf(2);
+                            expect(published[1].alert.id).to.equal("a82_112_100_0_24-1234-false");
+                            done();
+                        } catch (err) {
+                            done(err);
+                        }
+                    }, 100);
+                } catch (err) {
+                    done(err);
+                }
+            }, 100);
+        });
+
+        it("MonitorHijack does not suppress a normal origin alert after a single-AS AS_SET alert", function (done) {
+            const published = [];
+            const rule = {
+                prefix: "82.112.100.0/24",
+                asn: new AS(65000),
+                description: "expected origin AS65000",
+                ignore: false,
+                ignoreMorespecifics: false,
+                group: ["default"],
+                includeMonitors: [],
+                excludeMonitors: []
+            };
+            const monitor = new MonitorHijack("basic-hijack-detection", "hijack", {thresholdMinPeers: 1}, createEnv(rpki, published), createInput([rule]));
+
+            const singleSetMsg = ConnectorRIS.transform(makeRisMessage("82.112.100.0/24", [64496, 64497, [1234]]))[0];
+            const normalMsg = ConnectorRIS.transform(makeRisMessage("82.112.100.0/24", [64496, 64497, 1234]))[0];
+
+            monitor.monitor(singleSetMsg);
+            rpki._validateQueue();
+
+            setTimeout(() => {
+                try {
+                    expect(published).to.have.lengthOf(1);
+                    expect(published[0].alert.id).to.equal("set-1234-82.112.100.0/24");
+
+                    // Simulate ROA change making normal AS1234 invalid too
+                    rpki.rpki.empty();
+                    rpki.rpki.setVRPs([{asn: 9999, prefix: "82.112.100.0/24", maxLength: 24}]);
+
+                    monitor.monitor(normalMsg);
+                    rpki._validateQueue();
+
+                    setTimeout(() => {
+                        try {
+                            expect(published).to.have.lengthOf(2);
+                            expect(published[1].alert.id).to.equal("1234-82.112.100.0/24");
+                            done();
+                        } catch (err) {
+                            done(err);
+                        }
+                    }, 100);
                 } catch (err) {
                     done(err);
                 }
