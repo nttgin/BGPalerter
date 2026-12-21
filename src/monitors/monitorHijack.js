@@ -72,7 +72,8 @@ export default class MonitorHijack extends Monitor {
 
     _validate = (result, message, matchedRule) => {
         if (!result.valid) {
-            this.publishAlert(message.originAS.getId() + "-" + message.prefix,
+            const alertId = (message.originAS.isASset() ? "set-" : "") + message.originAS.getId() + "-" + message.prefix;
+            this.publishAlert(alertId,
                 matchedRule.asn.getId(),
                 matchedRule,
                 message,

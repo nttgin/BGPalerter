@@ -99,7 +99,7 @@ export default class ConnectorRIS extends Connector {
                 let path, originAS;
 
                 if (message["path"] && message["path"].length) {
-                    path = new Path(message["path"].map(i => new AS(i)));
+                    path = new Path(message["path"].map(i => new AS(i, Array.isArray(i))));
                     originAS = path.getLast();
                 } else {
                     path = new Path([]);

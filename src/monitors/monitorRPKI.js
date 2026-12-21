@@ -92,7 +92,7 @@ export default class MonitorRPKI extends Monitor {
 
     _validate = (result, message, matchedRule) => {
         const prefix = result.prefix;
-        const origin = result.origin.getValue();
+        const origin = (result.origin.isASset() ? "set-" : "") + result.origin.getValue();
         if (result && !this.rpki.getStatus().stale) {
 
             const rpkiMetadata = this.rpki.getMetadata();

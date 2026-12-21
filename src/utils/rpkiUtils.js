@@ -203,7 +203,7 @@ export default class RpkiUtils {
         const batch = {};
 
         for (let {message, matchedRule, callback} of this.queue) {
-            const key = message.originAS.getId() + "-" + message.prefix;
+            const key = `${message.originAS.getId()}-${message.originAS.isASset()}-${message.prefix}`;
             batch[key] = batch[key] || [];
             batch[key].push({message, matchedRule, callback});
         }
@@ -220,7 +220,7 @@ export default class RpkiUtils {
             }))
             .then((results = []) => {
                 for (let result of results) {
-                    const key = result.origin.getId() + "-" + result.prefix;
+                    const key = `${result.origin.getId()}-${result.origin.isASset()}-${result.prefix}`;
                     for (let {message, matchedRule, callback} of batch[key]) {
                         callback(result, message, matchedRule);
                     }

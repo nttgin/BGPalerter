@@ -74,9 +74,9 @@ export class Path {
 export class AS {
     static _instances = {};
 
-    constructor(numbers) {
+    constructor(numbers, isSet = false) {
         this.numbers = null;
-        this.ASset = false;
+        this.ASset = !!isSet;
         this._valid = null;
 
         if (["string", "number"].includes(typeof (numbers))) {
@@ -91,7 +91,7 @@ export class AS {
         if (this.isValid()) {
             this.numbers = this.numbers.map(i => parseInt(i));
 
-            const key = this.numbers.join("-");
+            const key = (this.ASset ? "set-" : "") + this.numbers.join("-");
             if (!!AS._instances[key]) {
                 return AS._instances[key];
             }
