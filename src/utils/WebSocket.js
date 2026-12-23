@@ -155,6 +155,7 @@ export default class WebSocket {
             this.ws.removeAllListeners("error");
             this.ws.removeAllListeners("open");
             this.ws.removeAllListeners("pong");
+            this.ws.on("error", () => {}); // Terminating a connection still opening emits an error
             this.ws.terminate();
             this.ws = null;
             this.alive = false;
