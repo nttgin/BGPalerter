@@ -108,9 +108,10 @@ export default class ConnectorRIS extends Connector {
 
                 if (originAS && path.length()) {
                     for (let announcement of announcements) {
-                        const nextHop = announcement["next_hop"];
+                        // For IPv6, RIS can return both the global and the link-local address (e.g., "2001:db8::1,fe80::1")
+                        const nextHop = (announcement["next_hop"] || "").split(",").find(ip => ipUtils.isValidIP(ip));
 
-                        if (ipUtils.isValidIP(nextHop)) {
+                        if (nextHop) {
                             const prefixes = (announcement["prefixes"] || [])
                                 .filter(prefix => acceptPrefix(prefix, possibleRIS));
 
