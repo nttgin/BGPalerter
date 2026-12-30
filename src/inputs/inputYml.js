@@ -363,8 +363,9 @@ export default class InputYml extends Input {
             for (let asnRule of this.asns) {
                 monitorASns[asnRule.asn.getValue()] = {
                     group: [asnRule.group].flat(),
-                    upstreams: asnRule.upstreams ? asnRule.upstreams.numbers : null,
-                    downstreams: asnRule.downstreams ? asnRule.downstreams.numbers : null
+                    // A missing key disables the monitoring; empty lists are not converted to AS objects
+                    ...(asnRule.upstreams !== undefined && {upstreams: asnRule.upstreams?.numbers ?? asnRule.upstreams}),
+                    ...(asnRule.downstreams !== undefined && {downstreams: asnRule.downstreams?.numbers ?? asnRule.downstreams})
                 };
             }
 

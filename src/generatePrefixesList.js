@@ -363,8 +363,9 @@ module.exports = function generatePrefixes(inputParameters) {
                         .filter(i => !!i && i.asn.toString() === monitoredAs.toString());
                     generateList.options.monitorASns[monitoredAs] = {
                         group: group,
-                        upstreams: upstreams && neighbors.length ? neighbors[0].upstreams : null,
-                        downstreams: downstreams && neighbors.length ? neighbors[0].downstreams : null
+                        // A missing key disables the monitoring, null alerts on every neighbor
+                        ...(upstreams && {upstreams: neighbors.length ? neighbors[0].upstreams : null}),
+                        ...(downstreams && {downstreams: neighbors.length ? neighbors[0].downstreams : null})
                     };
                 }
             };
