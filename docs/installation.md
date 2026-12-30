@@ -86,7 +86,7 @@ To run the latest stable version of BGPalerter in Docker, do:
 ```
 docker run -i --name bgpalerter \
   -v $(pwd)/volume:/opt/bgpalerter/volume \
-  nttgin/bgpalerter:latest run serve -- --d /opt/bgpalerter/volume/
+  nttgin/bgpalerter:latest node index.js -d /opt/bgpalerter/volume/
 ```
 
 Alternatively, you can [use docker-compose](https://github.com/docker/compose). Create a file named docker-compose.yml with the following content:
@@ -97,7 +97,7 @@ version: "3.8"
 services:
   bgpalerter:
     image: nttgin/bgpalerter:latest
-    command: run serve -- --d /opt/bgpalerter/volume/
+    command: node index.js -d /opt/bgpalerter/volume/
     container_name: bgpalerter
     volumes:
       - "$(pwd)/volume:/opt/bgpalerter/volume"
@@ -122,7 +122,7 @@ In case you want to monitor the uptime by using the `uptimeApi` ([read more](pro
 docker run -i --name bgpalerter \
   -v $(pwd)/volume:/opt/bgpalerter/volume \
   -p 8011:8011 \
-  nttgin/bgpalerter:latest run serve -- --d /opt/bgpalerter/volume/
+  nttgin/bgpalerter:latest node index.js -d /opt/bgpalerter/volume/
 ```
 
 Alternatively, you can [use docker-compose](https://github.com/docker/compose). Create a file named docker-compose.yml with the following content:
@@ -133,7 +133,7 @@ version: "3.8"
 services:
   bgpalerter:
     image: nttgin/bgpalerter:latest
-    command: run serve -- --d /opt/bgpalerter/volume/
+    command: node index.js -d /opt/bgpalerter/volume/
     container_name: bgpalerter
     ports:
       - '8011:8011'
@@ -161,7 +161,7 @@ docker run -i --name bgpalerter \
   --health-interval=60s \
   --restart unless-stopped \
   -p 8011:8011 \
-  nttgin/bgpalerter:latest run serve -- --d /opt/bgpalerter/volume/
+  nttgin/bgpalerter:latest node index.js -d /opt/bgpalerter/volume/
 ```
 
 Alternatively, you can [use docker-compose](https://github.com/docker/compose). Create a file named docker-compose.yml with the following content:
@@ -172,7 +172,7 @@ version: "3.8"
 services:
   bgpalerter:
     image: nttgin/bgpalerter:latest
-    command: run serve -- --d /opt/bgpalerter/volume/
+    command: node index.js -d /opt/bgpalerter/volume/
     container_name: bgpalerter
     ports:
       - '8011:8011'
